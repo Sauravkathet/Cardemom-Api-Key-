@@ -1,0 +1,7 @@
+packages:
+  - "."
+  - "portal"
+
+allowBuilds:
+  esbuild: true
+  "@scarf/scarf": false
