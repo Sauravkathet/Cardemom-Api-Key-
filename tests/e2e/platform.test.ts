@@ -50,6 +50,7 @@ beforeAll(async () => {
       api_developers
     CASCADE;
   `);
+  await db.execute(sql`DELETE FROM markets WHERE code = 'dhankuta-test';`);
 
   await seedReferenceData();
   app = createApp();

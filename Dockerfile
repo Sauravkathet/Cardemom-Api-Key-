@@ -22,7 +22,7 @@ ENV PYTHON_BIN=/opt/venv/bin/python
 
 # Install Python 3 runtime & isolated forecasting venv
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3 python3-venv python3-pip ca-certificates \
+    python3 python3-venv python3-pip ca-certificates curl \
   && rm -rf /var/lib/apt/lists/* \
   && python3 -m venv /opt/venv
 

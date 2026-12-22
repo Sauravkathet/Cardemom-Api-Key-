@@ -10,7 +10,7 @@ import {
   markets,
   priceHistory,
 } from "../database/schema";
-import { closeDb, getDb } from "../database";
+import { getDb } from "../database";
 import { getEnv } from "../config/env";
 import { logger } from "../config/logger";
 
@@ -260,17 +260,4 @@ export async function runForecastJob(): Promise<{
     insufficientDataSeries,
     forecastsCreated,
   };
-}
-
-if (import.meta.url === `file://${process.argv[1]}`) {
-  runForecastJob()
-    .then(async (summary) => {
-      logger.info({ summary }, "Forecasting job completed");
-      await closeDb();
-    })
-    .catch(async (err) => {
-      logger.error({ err }, "Forecasting job failed");
-      await closeDb();
-      process.exit(1);
-    });
 }

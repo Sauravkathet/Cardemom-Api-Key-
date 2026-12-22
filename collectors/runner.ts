@@ -2,10 +2,10 @@ import { BaseCollector, type CollectorResult } from "./shared/base-collector";
 import { KalimatiCollector } from "./nepal/kalimati.collector";
 import { CustomFeedCollector } from "./nepal/custom-feed.collector";
 import { UnComtradeCollector } from "./international/un-comtrade.collector";
-import { logger } from "../src/config/logger";
-import { closeDb } from "../src/database";
+import { SpicesBoardCollector } from "./international/spices-board.collector";
 
 const REGISTERED_COLLECTORS: BaseCollector[] = [
+  new SpicesBoardCollector(),
   new KalimatiCollector(),
   new CustomFeedCollector(),
   new UnComtradeCollector(),
@@ -26,18 +26,4 @@ export async function runAllCollectors(options?: { sourceCode?: string; autoVeri
     results.push(res);
   }
   return results;
-}
-
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const sourceCode = process.argv[2];
-  runAllCollectors({ sourceCode })
-    .then(async (results) => {
-      logger.info({ results }, "Collector run finished");
-      await closeDb();
-    })
-    .catch(async (err) => {
-      logger.error({ err }, "Collector runner crashed");
-      await closeDb();
-      process.exit(1);
-    });
 }
